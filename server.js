@@ -2,12 +2,15 @@ require("dotenv").config();
 
 const express = require("express");
 const havuz = require("./config/db");
+const oturum = require("./config/session");
 const laboratuvarRoutes = require("./routes/laboratuvarRoutes");
+const authRoutes = require("./routes/authRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
+app.use(oturum);
 
 app.get("/", (req, res) => {
     res.json({
@@ -15,6 +18,7 @@ app.get("/", (req, res) => {
     });
 });
 
+app.use("/api/auth", authRoutes);
 app.use("/api/laboratuvarlar", laboratuvarRoutes);
 
 async function sunucuyuBaslat() {

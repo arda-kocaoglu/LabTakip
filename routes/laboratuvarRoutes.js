@@ -5,6 +5,10 @@ const {
     laboratuvarlariListele
 } = require("../controllers/laboratuvarController");
 
-router.get("/", laboratuvarlariListele);
+const {
+    girisKontrol
+} = require("../middleware/authMiddleware");
+
+router.get("/", girisKontrol, laboratuvarlariListele);
 
 module.exports = router;
